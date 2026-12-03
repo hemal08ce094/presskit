@@ -166,5 +166,9 @@
  {
   "slug": "overwater",
   "name": "OverWater: AR Ship Tracker"
+ },
+ {
+  "slug": "creditcardgenerator",
+  "name": "Credit Card Generator: Test"
  }
 ]
