@@ -44,19 +44,20 @@
   <footer class="muted"><span data-t="works">Works on iPhone Duo and other iPhones.</span> <a data-t="help" href="../../">Support and privacy</a></footer>
 </main>
 <script>
-  if (/^ko\b/i.test(navigator.language)) {
-    const ko = {
-      h: '내 주변 하늘의 비행기를 확인하세요',
-      p: 'Overhead를 열면 지금 근처를 지나는 비행기와 목적지를 볼 수 있어요. iPhone을 하늘로 향해 직접 찾아보세요.',
-      free: '무료로 다운로드할 수 있으며, 유료 업그레이드는 선택 사항입니다. 앱에 광고가 없습니다.',
-      works: 'iPhone Duo와 다른 iPhone에서 사용할 수 있습니다.',
-      help: '지원 및 개인정보 처리방침'
-    };
-    document.documentElement.lang = 'ko';
-    document.title = 'iPhone Duo용 Overhead: 내 주변의 비행기 보기';
-    document.querySelectorAll('[data-t]').forEach(e => { e.textContent = ko[e.dataset.t]; });
-    document.querySelector('.get img').alt = 'App Store에서 Overhead 다운로드';
-    document.querySelector('video').setAttribute('aria-label', '접은 상태, 펼친 상태, 테이블에 세운 상태의 iPhone Duo에서 실행되는 Overhead');
+  const texts = {
+    ko: {"h": "내 주변 하늘의 비행기를 확인하세요", "p": "Overhead를 열면 지금 근처를 지나는 비행기와 목적지를 볼 수 있어요. iPhone을 하늘로 향해 직접 찾아보세요.", "free": "무료로 다운로드할 수 있으며, 유료 업그레이드는 선택 사항입니다. 앱에 광고가 없습니다.", "works": "iPhone Duo와 다른 iPhone에서 사용할 수 있습니다.", "help": "지원 및 개인정보 처리방침", "title": "iPhone Duo용 Overhead: 내 주변의 비행기 보기", "badge": "App Store에서 Overhead 다운로드", "video": "접은 상태, 펼친 상태, 테이블에 세운 상태의 iPhone Duo에서 실행되는 Overhead"},
+    de: {"h": "Sieh die Flugzeuge in deiner Nähe", "p": "Öffne Overhead und sieh, was gerade in deiner Nähe fliegt und wohin. Richte dann dein iPhone zum Himmel und finde das Flugzeug.", "free": "Kostenlos laden, kostenpflichtige Upgrades sind optional. Keine Werbung in der App.", "works": "Für iPhone Duo und andere iPhones.", "help": "Support und Datenschutz", "title": "Overhead für iPhone Duo: Flugzeuge in deiner Nähe", "badge": "Overhead im App Store laden", "video": "Overhead auf dem iPhone Duo, zugeklappt, aufgeklappt und auf einem Tisch stehend"},
+    es: {"h": "Mira los aviones que tienes cerca", "p": "Abre Overhead para ver qué vuela cerca de ti y adónde va. Después apunta el iPhone al cielo y encuéntralo.", "free": "Descarga gratuita, con mejoras de pago opcionales. Sin anuncios en la app.", "works": "Funciona en el iPhone Duo y en otros iPhone.", "help": "Soporte y privacidad", "title": "Overhead para iPhone Duo: los aviones que tienes cerca", "badge": "Descargar Overhead en el App Store", "video": "Overhead en un iPhone Duo plegado, abierto y apoyado en una mesa"},
+    pt: {"h": "Veja os aviões perto de você", "p": "Abra o Overhead para ver o que está voando perto de você e para onde vai. Depois, aponte o iPhone para o céu e encontre o avião.", "free": "Download gratuito, com upgrades pagos opcionais. Sem anúncios no app.", "works": "Funciona no iPhone Duo e em outros iPhones.", "help": "Suporte e privacidade", "title": "Overhead para iPhone Duo: os aviões perto de você", "badge": "Baixar o Overhead na App Store", "video": "Overhead no iPhone Duo dobrado, aberto e apoiado em uma mesa"}
+  };
+  const lang = navigator.language.slice(0, 2).toLowerCase();
+  const text = texts[lang];
+  if (text) {
+    document.documentElement.lang = lang;
+    document.title = text.title;
+    document.querySelectorAll('[data-t]').forEach(e => { e.textContent = text[e.dataset.t]; });
+    document.querySelector('.get img').alt = text.badge;
+    document.querySelector('video').setAttribute('aria-label', text.video);
   }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const v = document.querySelector('video');
