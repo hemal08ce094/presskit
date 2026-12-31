@@ -16,8 +16,8 @@
   main { max-width:1040px; margin:0 auto; padding:20px 20px 48px; display:grid; gap:24px; }
   .brand { display:flex; align-items:center; gap:12px; font-weight:600; }
   .brand img { width:44px; height:44px; border-radius:10px; }
-  h1 { font-size:clamp(34px, 9vw, 60px); line-height:1.08; letter-spacing:-.02em; margin:0 0 12px; text-wrap:balance; }
-  p { margin:0 0 16px; max-width:46ch; }
+  h1 { font-size:clamp(34px, 9vw, 60px); line-height:1.08; letter-spacing:-.02em; margin:0 0 12px; text-wrap:balance; word-break:keep-all; }
+  p { margin:0 0 16px; max-width:46ch; word-break:keep-all; }
   .muted { color:var(--muted); font-size:16px; }
   .get { display:inline-block; margin:20px 0 16px; border-radius:10px; }
   .get img { display:block; height:64px; width:auto; }
@@ -35,15 +35,29 @@
 <main>
   <div class="brand"><img src="../img/icon.png" alt="">Overhead</div>
   <div>
-    <h1>See the planes around you</h1>
-    <p>Open Overhead to see what is flying near you and where it is going. Then point your iPhone at the sky to find it.</p>
+    <h1 data-t="h">See the planes around you</h1>
+    <p data-t="p">Open Overhead to see what is flying near you and where it is going. Then point your iPhone at the sky to find it.</p>
     <a class="get" href="https://apps.apple.com/app/id6782262384"><img src="app-store-badge.svg" width="191" height="64" alt="Download Overhead on the App Store"></a>
-    <p class="muted">Free to download, with optional paid upgrades. No ads in the app.</p>
+    <p class="muted" data-t="free">Free to download, with optional paid upgrades. No ads in the app.</p>
   </div>
   <video src="overhead-duo.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-label="Overhead on iPhone Duo, folded, open and standing on a table: planes shown on a map, then one of them found in the sky"></video>
-  <footer class="muted">Works on iPhone Duo and other iPhones. <a href="../../">Support and privacy</a></footer>
+  <footer class="muted"><span data-t="works">Works on iPhone Duo and other iPhones.</span> <a data-t="help" href="../../">Support and privacy</a></footer>
 </main>
 <script>
+  if (/^ko\b/i.test(navigator.language)) {
+    const ko = {
+      h: '내 주변 하늘의 비행기를 확인하세요',
+      p: 'Overhead를 열면 지금 근처를 지나는 비행기와 목적지를 볼 수 있어요. iPhone을 하늘로 향해 직접 찾아보세요.',
+      free: '무료로 다운로드할 수 있으며, 유료 업그레이드는 선택 사항입니다. 앱에 광고가 없습니다.',
+      works: 'iPhone Duo와 다른 iPhone에서 사용할 수 있습니다.',
+      help: '지원 및 개인정보 처리방침'
+    };
+    document.documentElement.lang = 'ko';
+    document.title = 'iPhone Duo용 Overhead: 내 주변의 비행기 보기';
+    document.querySelectorAll('[data-t]').forEach(e => { e.textContent = ko[e.dataset.t]; });
+    document.querySelector('.get img').alt = 'App Store에서 Overhead 다운로드';
+    document.querySelector('video').setAttribute('aria-label', '접은 상태, 펼친 상태, 테이블에 세운 상태의 iPhone Duo에서 실행되는 Overhead');
+  }
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const v = document.querySelector('video');
     v.autoplay = false; v.pause(); v.controls = true;
