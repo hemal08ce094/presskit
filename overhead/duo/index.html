@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overhead for iPhone Duo: see the planes around you</title>
+<meta name="description" content="Overhead shows the planes flying near you, where they are going and where to look. Free to download on the App Store.">
+<meta property="og:title" content="Overhead for iPhone Duo">
+<meta property="og:description" content="See the planes around you, then look up and find one.">
+<meta property="og:image" content="https://hemal08ce094.github.io/presskit/overhead/duo/poster.jpg">
+<link rel="icon" href="../img/icon.png">
+<style>
+  :root { --bg:#0b0e1a; --fg:#f4efe4; --muted:#b9b8b6; --ink:#15130f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:18px/1.5 -apple-system, "SF Pro Text", system-ui, sans-serif; }
+  main { max-width:1040px; margin:0 auto; padding:20px 20px 48px; display:grid; gap:24px; }
+  .brand { display:flex; align-items:center; gap:12px; font-weight:600; }
+  .brand img { width:44px; height:44px; border-radius:10px; }
+  h1 { font-size:clamp(34px, 9vw, 60px); line-height:1.08; letter-spacing:-.02em; margin:0 0 12px; text-wrap:balance; }
+  p { margin:0 0 16px; max-width:46ch; }
+  .muted { color:var(--muted); font-size:16px; }
+  .get { display:block; text-align:center; background:var(--fg); color:var(--ink); text-decoration:none; font-weight:600; padding:16px 28px; border-radius:999px; margin:20px 0 12px; }
+  .get:hover { background:#fff; }
+  .get:active { transform:scale(.98); }
+  a:focus-visible { outline:3px solid #ffc857; outline-offset:3px; }
+  video { display:block; width:100%; max-width:420px; margin:0 auto; aspect-ratio:9/16; border-radius:28px; background:#151a2c; }
+  footer a { color:var(--fg); display:inline-block; padding:10px 0; }
+  @media (min-width:800px) {
+    main { grid-template-columns:1fr 420px; column-gap:64px; align-items:center; min-height:100vh; align-content:center; }
+    .brand, footer { grid-column:1 / -1; }
+    .get { display:inline-block; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><img src="../img/icon.png" alt="">Overhead</div>
+  <div>
+    <h1>See the planes around you</h1>
+    <p>Open Overhead to see what is flying near you and where it is going. Then point your iPhone at the sky to find it.</p>
+    <a class="get" href="https://apps.apple.com/app/id6782262384">Get Overhead on the App Store</a>
+    <p class="muted">Free to download, with optional paid upgrades. No ads in the app.</p>
+  </div>
+  <video src="overhead-duo.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-label="Overhead on iPhone Duo, folded, open and standing on a table: planes shown on a map, then one of them found in the sky"></video>
+  <footer class="muted">Works on iPhone Duo and other iPhones. <a href="../../">Support and privacy</a></footer>
+</main>
+<script>
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const v = document.querySelector('video');
+    v.autoplay = false; v.pause(); v.controls = true;
+  }
+</script>
+</body>
+</html>
