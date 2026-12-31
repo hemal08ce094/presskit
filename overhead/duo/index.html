@@ -19,8 +19,8 @@
   h1 { font-size:clamp(34px, 9vw, 60px); line-height:1.08; letter-spacing:-.02em; margin:0 0 12px; text-wrap:balance; }
   p { margin:0 0 16px; max-width:46ch; }
   .muted { color:var(--muted); font-size:16px; }
-  .get { display:block; text-align:center; background:var(--fg); color:var(--ink); text-decoration:none; font-weight:600; padding:16px 28px; border-radius:999px; margin:20px 0 12px; }
-  .get:hover { background:#fff; }
+  .get { display:inline-block; margin:20px 0 16px; border-radius:10px; }
+  .get img { display:block; height:64px; width:auto; }
   .get:active { transform:scale(.98); }
   a:focus-visible { outline:3px solid #ffc857; outline-offset:3px; }
   video { display:block; width:100%; max-width:420px; margin:0 auto; aspect-ratio:9/16; border-radius:28px; background:#151a2c; }
@@ -28,7 +28,6 @@
   @media (min-width:800px) {
     main { grid-template-columns:1fr 420px; column-gap:64px; align-items:center; min-height:100vh; align-content:center; }
     .brand, footer { grid-column:1 / -1; }
-    .get { display:inline-block; }
   }
 </style>
 </head>
@@ -38,7 +37,7 @@
   <div>
     <h1>See the planes around you</h1>
     <p>Open Overhead to see what is flying near you and where it is going. Then point your iPhone at the sky to find it.</p>
-    <a class="get" href="https://apps.apple.com/app/id6782262384">Get Overhead on the App Store</a>
+    <a class="get" href="https://apps.apple.com/app/id6782262384"><img src="app-store-badge.svg" width="191" height="64" alt="Download Overhead on the App Store"></a>
     <p class="muted">Free to download, with optional paid upgrades. No ads in the app.</p>
   </div>
   <video src="overhead-duo.mp4" poster="poster.jpg" autoplay muted loop playsinline aria-label="Overhead on iPhone Duo, folded, open and standing on a table: planes shown on a map, then one of them found in the sky"></video>
